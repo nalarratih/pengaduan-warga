@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Riwayat Pengaduan{% endblock %}
+
+{% block content %}
+<section class="dash-header">
+    <div>
+        <div class="hero-eyebrow">Struktur Data: Stack (LIFO)</div>
+        <h1>Riwayat Pengaduan Selesai</h1>
+        <p class="hero-sub">Pengaduan yang baru saja selesai ditumpuk paling atas &mdash; hasil pop() dari Stack.</p>
+    </div>
+</section>
+
+<section class="list-section">
+    {% if riwayat %}
+    <div class="card-list">
+        {% for p in riwayat %}
+        <div class="item-card">
+            <div class="item-main">
+                <div class="item-top">
+                    <span class="queue-pos">Top #{{ loop.index }}</span>
+                    <span class="status-pill status-selesai">Selesai</span>
+                </div>
+                <a href="{{ url_for('detail_pengaduan', id_pengaduan=p.id) }}" class="item-title">#{{ p.id }} &middot; {{ p.judul }}</a>
+                <p class="item-desc">{{ p.nama_warga }} &middot; RT/RW {{ p.rt_rw }} &middot; selesai {{ p.tanggal_selesai }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Belum ada pengaduan yang selesai.</p>
+    {% endif %}
+</section>
+{% endblock %}

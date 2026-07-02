@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Detail Pengaduan #{{ p.id }}{% endblock %}
+
+{% block content %}
+<section class="detail-card">
+    <div class="status-row">
+        <span class="status-pill status-{{ p.status }}">{{ p.status|capitalize }}</span>
+        <span class="muted">#{{ p.id }} &middot; {{ p.kategori }}</span>
+    </div>
+    <h2>{{ p.judul }}</h2>
+    <p>{{ p.isi_pengaduan }}</p>
+    <dl class="meta-list">
+        <dt>Pelapor</dt><dd>{{ p.nama_warga }} (NIK {{ p.nik }})</dd>
+        <dt>No. HP</dt><dd>{{ p.no_hp or '-' }}</dd>
+        <dt>Lokasi</dt><dd>{{ p.alamat }}, RT/RW {{ p.rt_rw }}</dd>
+        <dt>Tanggal Masuk</dt><dd>{{ p.tanggal_masuk }}</dd>
+    </dl>
+</section>
+
+<section class="list-section">
+    <div class="hero-eyebrow">Struktur Data: Linked List</div>
+    <h3>Rantai Tanggapan / Tindak Lanjut</h3>
+
+    {% if tanggapan %}
+    <div class="chain-list">
+        {% for t in tanggapan %}
+        <div class="chain-node">
+            <div class="chain-dot"></div>
+            <div class="chain-body">
+                <div class="chain-meta">{{ t.oleh }} &middot; {{ t.tanggal }}</div>
+                <p>{{ t.isi_tanggapan }}</p>
+            </div>
+            {% if not loop.last %}<div class="chain-arrow">&darr;</div>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Belum ada tanggapan.</p>
+    {% endif %}
+
+    <form action="{{ url_for('tambah_tanggapan', id_pengaduan=p.id) }}" method="POST" class="stack-form">
+        <div class="field">
+            <label for="isi_tanggapan">Tambah Tanggapan Baru</label>
+            <textarea id="isi_tanggapan" name="isi_tanggapan" rows="3" required placeholder="Tulis tindak lanjut/tanggapan..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Tambahkan ke Rantai</button>
+    </form>
+</section>
+{% endblock %}

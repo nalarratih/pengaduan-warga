@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Lacak Status Pengaduan{% endblock %}
+
+{% block content %}
+<section class="form-card narrow">
+    <h2>Lacak Status Pengaduan</h2>
+    <p class="muted">Masukkan Nomor ID atau NIK yang kamu pakai saat mengajukan pengaduan.</p>
+    <form action="{{ url_for('lacak') }}" method="POST" class="inline-form">
+        <input type="text" name="kata_kunci" placeholder="Contoh: 12 atau NIK kamu" required>
+        <button type="submit" class="btn-primary">Cari</button>
+    </form>
+</section>
+
+{% if hasil %}
+<section class="detail-card">
+    <div class="status-row">
+        <span class="status-pill status-{{ hasil.status }}">{{ hasil.status|capitalize }}</span>
+        <span class="muted">#{{ hasil.id }}</span>
+    </div>
+    <h3>{{ hasil.judul }}</h3>
+    <p>{{ hasil.isi_pengaduan }}</p>
+    <dl class="meta-list">
+        <dt>Kategori</dt><dd>{{ hasil.kategori }}</dd>
+        <dt>Pelapor</dt><dd>{{ hasil.nama_warga }}</dd>
+        <dt>Lokasi</dt><dd>{{ hasil.alamat }}, RT/RW {{ hasil.rt_rw }}</dd>
+        <dt>Tanggal Masuk</dt><dd>{{ hasil.tanggal_masuk }}</dd>
+    </dl>
+</section>
+{% endif %}
+{% endblock %}

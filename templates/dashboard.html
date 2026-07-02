@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Antrian{% endblock %}
+
+{% block content %}
+<section class="dash-header">
+    <div>
+        <div class="hero-eyebrow">Struktur Data: Queue (FIFO)</div>
+        <h1>Antrian Pengaduan</h1>
+        <p class="hero-sub">Pengaduan diproses sesuai urutan masuk. Yang paling atas = paling lama menunggu.</p>
+    </div>
+    <div class="stat-strip">
+        <div class="stat-box"><span class="stat-num">{{ total_antrian }}</span><span class="stat-label">Menunggu</span></div>
+        <div class="stat-box"><span class="stat-num">{{ sedang_diproses|length }}</span><span class="stat-label">Diproses</span></div>
+        <div class="stat-box"><span class="stat-num">{{ total_selesai }}</span><span class="stat-label">Selesai</span></div>
+    </div>
+</section>
+
+<section class="list-section">
+    <h3>Menunggu (Antrian)</h3>
+    {% if antrian %}
+    <div class="card-list">
+        {% for p in antrian %}
+        <div class="item-card">
+            <div class="item-main">
+                <div class="item-top">
+                    <span class="queue-pos">Antrian ke-{{ loop.index }}</span>
+                    <span class="status-pill status-menunggu">Menunggu</span>
+                </div>
+                <a href="{{ url_for('detail_pengaduan', id_pengaduan=p.id) }}" class="item-title">#{{ p.id }} &middot; {{ p.judul }}</a>
+                <p class="item-desc">{{ p.nama_warga }} &middot; RT/RW {{ p.rt_rw }} &middot; {{ p.kategori }}</p>
+            </div>
+            <form action="{{ url_for('proses_pengaduan', id_pengaduan=p.id) }}" method="POST">
+                <button type="submit" class="btn-secondary">Proses (Dequeue)</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Antrian kosong. Semua pengaduan sudah tertangani.</p>
+    {% endif %}
+</section>
+
+<section class="list-section">
+    <h3>Sedang Diproses</h3>
+    {% if sedang_diproses %}
+    <div class="card-list">
+        {% for p in sedang_diproses %}
+        <div class="item-card">
+            <div class="item-main">
+                <span class="status-pill status-diproses">Diproses</span>
+                <a href="{{ url_for('detail_pengaduan', id_pengaduan=p.id) }}" class="item-title">#{{ p.id }} &middot; {{ p.judul }}</a>
+                <p class="item-desc">{{ p.nama_warga }} &middot; RT/RW {{ p.rt_rw }} &middot; {{ p.kategori }}</p>
+            </div>
+            <form action="{{ url_for('selesaikan_pengaduan', id_pengaduan=p.id) }}" method="POST">
+                <button type="submit" class="btn-primary">Tandai Selesai (Push ke Stack)</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Belum ada pengaduan yang sedang diproses.</p>
+    {% endif %}
+</section>
+{% endblock %}

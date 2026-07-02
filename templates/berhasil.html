@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Pengaduan Terkirim{% endblock %}
+
+{% block content %}
+<section class="result-card success-card">
+    <div class="badge-check">&#10003;</div>
+    <h2>Pengaduan kamu sudah masuk antrian</h2>
+    <p>Simpan nomor ini untuk melacak status pengaduanmu kapan saja.</p>
+    <div class="id-display">#{{ id_pengaduan }}</div>
+    <a href="{{ url_for('lacak') }}" class="btn-primary">Lacak Status Sekarang</a>
+    <a href="{{ url_for('index') }}" class="btn-text">Ajukan pengaduan lain</a>
+</section>
+{% endblock %}
